@@ -1,0 +1,134 @@
+---
+title: "Tư duy Indie Builder và Software Engineer: hai cái đầu trong một người"
+description: "Làm một mình nhiều sản phẩm cùng lúc với agent, mình thấy cần cả cái đầu của indie builder lẫn kỷ luật của một software engineer."
+date: 2026-11-29
+tags:
+  - Indie Hacking
+  - Engineering
+  - AI Agent
+  - Reflection
+author: howznguyen
+featured: false
+image: "https://res.cloudinary.com/dkxhoyenc/image/upload/v1795949826/posts/tu-duy-indie-builder-va-swe/cover.webp"
+---
+
+Dạo này nếu mở máy mình ra, bạn sẽ thấy khoảng chục session agent đang chạy song song.
+
+Một session lo Knowns UI, kèm mấy worker làm từng task nhỏ. Một session chăm catalogue app Mac ở macgrove.app. Một session đang vọc chiếc iPhone 5s cũ để xem có biến nó thành deck cho Nookdeck được không. Một session dựng phim quảng cáo bằng shorts-kit. Thêm một app desktop đang làm dở.
+
+Nhìn vào thì giống một team nhỏ. Thật ra chỉ có một người.
+
+Làm kiểu này một thời gian, mình nhận ra trong đầu lúc nào cũng có hai giọng nói. Một giọng của **indie builder**: ship đi, có người dùng chưa, cái này có đáng làm không. Một giọng của **software engineer**: test qua chưa, edge case đâu, sửa chỗ này có làm vỡ chỗ khác không.
+
+Hai giọng này hay cãi nhau. Và mình nghĩ chính việc chúng cãi nhau mới là điều quan trọng.
+
+## Indie builder nghĩ gì
+
+Indie builder không có PM, không có sales, không có ai đứng ra nói "tuần này làm cái này". Mọi quyết định đều tự trả giá bằng thời gian của chính mình.
+
+Nên câu hỏi đầu tiên luôn là: **làm cái này để ai dùng?**
+
+Mình đã viết một bài về chuyện [request rồi build rồi không ai dùng](/blog/requested-built-never-used/vi). Với indie builder, chuyện đó còn đau hơn, vì không có ai để đổ lỗi là "requirement sai". Mình tự nghĩ ra, tự build, tự nhìn nó nằm im.
+
+Vài thói quen mình rút ra:
+
+- **Bắt đầu từ một nỗi đau cụ thể.** Nookdeck bắt đầu từ chuyện nhà có điện thoại cũ nằm trong ngăn kéo, trong khi Stream Deck thì đắt. Không phải từ một ý tưởng "nền tảng điều khiển đa thiết bị".
+- **Chọn mảng nhàm chán.** Catalogue app Mac không có gì mới. Nhưng người ta vẫn cần biết app đó giá bao nhiêu, mua một lần hay subscription, có bản free không. Cái nhàm chán đó có thật.
+- **Đo bằng hành vi, không bằng cảm giác.** Lượt xem trang, người bấm vào pricing, người cài thử. Vài con số nhỏ nhưng thật vẫn tốt hơn một feeling "chắc ai cũng cần".
+- **Ship phiên bản đủ dùng, không phải phiên bản hoàn hảo.** Một phim quảng cáo dài 37 giây thay vì 30 giây như đã chốt vẫn có thể ra mắt, nếu 7 giây đó chứa đúng thứ người xem cần thấy.
+
+<Quote color="blue">
+  Indie builder không hỏi "làm sao cho đẹp". Indie builder hỏi "làm cái gì thì
+  có người dùng, và làm ít nhất bao nhiêu là đủ".
+</Quote>
+
+## Software engineer nghĩ gì
+
+Giọng thứ hai thì khó tính hơn.
+
+Software engineer không quan tâm sản phẩm hay cỡ nào nếu nó sai. Một trang giá ghi "$6.99, sau ngày 19/11 lên $9.99" trong khi hôm nay đã qua 19/11 là một bug. Không phải bug code, nhưng vẫn là bug. Với một catalogue mà giá trị nằm ở chữ "hand-checked", sai giá là sai cả lời hứa của sản phẩm.
+
+Mấy điều mình giữ cho phần SWE:
+
+- **Test xanh chưa phải là xong.** Trong một lần chạy gần đây, Knowns UI qua 7.739 trên 7.742 test. 3 test còn lại timeout vì máy đang tải nặng, chạy riêng thì qua. Con số đẹp, nhưng vẫn phải đọc kỹ 3 cái còn lại thay vì gật đầu. Mình có viết thêm ở bài [Test xanh chưa chắc task đúng](/blog/when-passing-tests-are-not-enough/vi).
+- **Giữ scope.** Khi một worker làm phần landing và thấy component `UptimeBar` đổi màu hơi giật, nó không tự ý sửa component, vì task không cho phép. Nó ghi lại và đề xuất. Đây là kỷ luật nhỏ nhưng tránh được rất nhiều <TermNote id="regression-test">regression</TermNote> ngầm.
+- **Hiểu ràng buộc của môi trường.** Nookdeck phải chạy được trên Safari 12, vì đó là trình duyệt của iOS 12 trên những máy cũ. iPhone 5s chỉ có 1 GB RAM, nên mọi thứ chạy trên máy phải cực nhẹ. Cái "old phone" trong tagline là một ràng buộc kỹ thuật, không phải câu marketing.
+- **Ghi lại lỗi để không gặp lại lần hai.** Một lần pool Postgres bị bão hòa làm query của request này chạy lẫn vào transaction của request khác. Sửa xong thì phải ghi lại: dùng driver nào, vì sao. Không thì ba tháng sau sẽ lại mất một buổi tối.
+
+<Quote color="green">
+  Software engineer không hỏi "có ai dùng không". Software engineer hỏi "khi có
+  người dùng, nó có đúng không, và khi nó sai thì mình có biết không".
+</Quote>
+
+## Vì sao cần cả hai
+
+Nếu chỉ có giọng indie builder, mình sẽ ship rất nhanh và nợ kỹ thuật rất nhiều. Sản phẩm có người dùng được vài tuần, rồi mỗi lần sửa một chỗ là vỡ hai chỗ. Đến lúc đó tốc độ ship cũng chết.
+
+Nếu chỉ có giọng SWE, mình sẽ có một codebase rất sạch, test rất đầy, kiến trúc rất đẹp, và không có ai dùng. Mình từng như vậy. Kiểu over-engineer một side project đến mức chưa kịp launch đã chán.
+
+Mình nghĩ hai giọng này cần một cách chia việc rõ ràng:
+
+| Câu hỏi | Ai trả lời |
+| --- | --- |
+| Có nên làm feature này không? | Indie builder |
+| Làm tối thiểu bao nhiêu là đủ ship? | Indie builder |
+| Phần tối thiểu đó có đúng không? | SWE |
+| Sửa xong có làm vỡ gì không? | SWE |
+| Có nên trả nợ kỹ thuật tuần này không? | Cả hai, cãi nhau xong mới quyết |
+
+Indie builder quyết **cái gì** và **bao nhiêu**. SWE giữ cho **cái đó** không sai. Khi hai bên đổi vai cho nhau, mọi thứ bắt đầu lệch: builder đi tối ưu kiến trúc, còn engineer đi đoán thị trường.
+
+## Agent làm thay đổi phương trình
+
+Hai năm trước, câu chuyện này chủ yếu là chuyện thời gian. Một người không thể vừa làm product, vừa viết code, vừa test, vừa làm marketing. Phải chọn.
+
+Giờ có agent, phần "viết code" rẻ đi rất nhiều. Một orchestrator chia task cho vài worker, mỗi worker làm trong một <TermNote id="worktree">worktree</TermNote> riêng, xong thì báo lại. Phim quảng cáo được dựng bằng code. Trang listing được agent soạn draft rồi chờ mình duyệt.
+
+Nhưng có một điều mình thấy rất rõ: **agent khuếch đại cả hai giọng, chứ không thay được giọng nào.**
+
+Nó khuếch đại giọng indie builder vì mình có thể thử nhiều ý tưởng hơn, nhanh hơn. Một buổi tối có thể ra được một prototype thay vì một tuần.
+
+Nó cũng bắt mình phải mạnh giọng SWE hơn. Khi code được sinh ra nhanh gấp mười lần, lỗi cũng được sinh ra nhanh gấp mười lần. Nếu không có <TermNote id="spec">spec</TermNote> rõ, acceptance criteria rõ, test thật và một người chịu đọc diff, thì tốc độ đó chỉ là tốc độ chạy về phía một đống code không ai hiểu.
+
+Vài nguyên tắc mình đang giữ khi làm với agent:
+
+<TodoList>
+  <Todo checked>Agent đề xuất, mình quyết. Merge, push, publish đều chờ mình nói "ok".</Todo>
+  <Todo checked>Báo cáo của agent là dữ liệu để kiểm tra, không phải lời xác nhận. Đọc lại diff, đọc lại màn hình.</Todo>
+  <Todo checked>Cái gì agent không tự kiểm được thì nói rõ. Ví dụ nó không nghe được âm thanh, nên phần SFX phải để người nghe.</Todo>
+  <Todo checked>Thao tác chạm vào máy thật (chuột, bàn phím, tài khoản thật) thì phải xin phép, và chạy trong môi trường thử có server giả, không gọi ra ngoài.</Todo>
+  <Todo checked>Việc nặng thì đẩy sang máy khác. Mac 16 GB không gánh nổi chục session cộng thêm trình duyệt headless.</Todo>
+</TodoList>
+
+Nghe thì giống quy trình của một công ty. Nhưng đó chính là điểm: khi làm một mình với agent, mình vừa là founder, vừa là tech lead, vừa là QA. Không có ai khác đóng các vai đó cho mình.
+
+## Kỹ năng thật sự đang dịch chuyển
+
+Mình nghĩ kỹ năng của một indie builder thời này không còn nằm ở "code nhanh". Agent code nhanh hơn mình rồi.
+
+Kỹ năng nằm ở chỗ khác:
+
+1. **Chọn đúng vấn đề.** Cái này vẫn là của người. Agent không biết ngăn kéo nhà bạn có cái điện thoại cũ.
+2. **Viết task rõ.** Một task mơ hồ cho ra code mơ hồ, dù model có giỏi cỡ nào.
+3. **Biết khi nào nói "đủ rồi".** 37 giây hay 30 giây. Sửa luôn `UptimeBar` hay để task sau. Mỗi ngày có hàng chục quyết định nhỏ như vậy.
+4. **Kiểm chứng.** Đọc diff, chạy thử trên máy thật, nhìn số liệu thật. Đây là phần SWE không thể bỏ.
+5. **Ghi nhớ.** Lỗi đã gặp, quyết định đã chốt, quy ước đã thống nhất. Không ghi lại thì agent mới lại mắc lỗi cũ, còn mình thì lại giải thích lại từ đầu.
+
+Điểm thứ năm là lý do mình làm Knowns. Nhưng đó là câu chuyện của một bài khác.
+
+## Kết
+
+Mình không nghĩ phải chọn giữa làm indie builder hay làm software engineer. Hai cái này không đối lập. Chúng là hai câu hỏi khác nhau về cùng một sản phẩm.
+
+Một bên hỏi: **cái này có đáng tồn tại không?**
+
+Một bên hỏi: **nếu nó tồn tại, nó có đứng vững không?**
+
+Sản phẩm tốt cần câu trả lời "có" cho cả hai. Và khi làm một mình, người phải hỏi cả hai câu đó, ngày qua ngày, chính là mình.
+
+<Callout type="tip" title="Nếu bạn đang làm side project">
+  Thử viết ra hai danh sách cho tuần tới: một danh sách "builder" (thứ gì cần
+  ship, cho ai) và một danh sách "engineer" (thứ gì cần kiểm, cần sửa cho chắc).
+  Nếu một trong hai danh sách trống, đó là dấu hiệu bạn đang nghe thiếu một
+  giọng.
+</Callout>

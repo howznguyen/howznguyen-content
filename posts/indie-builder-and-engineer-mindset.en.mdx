@@ -1,0 +1,134 @@
+---
+title: "The Indie Builder Mind and the Software Engineer Mind: Two Heads, One Person"
+description: "Running several products alone with coding agents, I need both the instincts of an indie builder and the discipline of a software engineer."
+date: 2026-11-29
+tags:
+  - Indie Hacking
+  - Engineering
+  - AI Agent
+  - Reflection
+author: howznguyen
+featured: false
+image: "https://res.cloudinary.com/dkxhoyenc/image/upload/v1795949826/posts/tu-duy-indie-builder-va-swe/cover.webp"
+---
+
+If you opened my laptop these days, you would find about ten agent sessions running side by side.
+
+One looks after Knowns UI, with a few workers taking small tasks. One tends the Mac app catalogue at macgrove.app. One is poking at an old iPhone 5s to see whether it can become a deck for Nookdeck. One is cutting a promo film with shorts-kit. And there is a desktop app still half built.
+
+From the outside it looks like a small team. It is one person.
+
+After working like this for a while, I noticed two voices in my head that never stop. One belongs to the **indie builder**: ship it, does anyone use it, is this worth doing at all. The other belongs to the **software engineer**: do the tests pass, where are the edge cases, does this fix break something else.
+
+The two voices argue a lot. I think the arguing is the important part.
+
+## How an indie builder thinks
+
+An indie builder has no PM, no sales team, nobody saying "this is what we build this week". Every decision is paid for with your own time.
+
+So the first question is always: **who is this for?**
+
+I wrote before about [being asked for something, building it, and watching nobody use it](/blog/requested-built-never-used/vi) (in Vietnamese). For an indie builder that hurts more, because there is no one to blame for a "wrong requirement". You came up with it, you built it, and you watch it sit there.
+
+A few habits I have picked up:
+
+- **Start from one concrete pain.** Nookdeck started from old phones sitting in a drawer while a Stream Deck costs real money. Not from an idea like "a multi-device control platform".
+- **Pick a boring space.** A catalogue of Mac apps is nothing new. But people still want to know what an app costs, whether it is a one-time purchase or a subscription, and whether there is a free tier. That boring need is real.
+- **Measure behaviour, not feelings.** Page views, clicks on pricing, people who install and try it. Small real numbers beat a feeling that "surely everyone needs this".
+- **Ship the version that is good enough, not the perfect one.** A promo film that runs 37 seconds instead of the agreed 30 can still go out, if those extra 7 seconds hold exactly what the viewer needs to see.
+
+<Quote color="blue">
+  An indie builder does not ask "how do I make this beautiful". An indie builder
+  asks "what will people actually use, and what is the least I can build for
+  that".
+</Quote>
+
+## How a software engineer thinks
+
+The second voice is pickier.
+
+A software engineer does not care how good a product is if it is wrong. A pricing page that says "$6.99, going up to $9.99 after November 19" when November 19 has already passed is a bug. Not a code bug, but still a bug. For a catalogue whose whole promise is "hand-checked", a wrong price breaks the promise itself.
+
+What I hold on to on the engineering side:
+
+- **Green tests are not the same as done.** In one recent run, Knowns UI passed 7,739 of 7,742 tests. The other 3 timed out because the machine was under heavy load, and passed when run alone. The number looks great, but you still read those 3 instead of nodding along. I wrote more about this in [Green tests do not mean the task is right](/blog/when-passing-tests-are-not-enough/vi) (in Vietnamese).
+- **Respect the scope.** A worker building the landing page noticed that the `UptimeBar` component changed colour a little abruptly. It did not quietly fix the component, because the task did not allow it. It wrote the issue down and proposed a fix. Small discipline, but it prevents a lot of silent <TermNote id="regression-test">regressions</TermNote>.
+- **Know the limits of the environment.** Nookdeck has to run on Safari 12, because that is the browser on iOS 12 on older devices. An iPhone 5s has 1 GB of RAM, so everything that runs on the phone has to be very light. "Old phone" in the tagline is a technical constraint, not a marketing line.
+- **Write failures down so you only hit them once.** Once, a saturated Postgres pool made a query from one request run inside another request's transaction. After fixing it, you write down which driver to use and why. Otherwise three months later you lose another evening to it.
+
+<Quote color="green">
+  A software engineer does not ask "does anyone use this". A software engineer
+  asks "once people use it, is it correct, and when it goes wrong, will I know".
+</Quote>
+
+## Why you need both
+
+With only the indie builder voice, I would ship very fast and pile up technical debt. The product gets users for a few weeks, then every fix breaks two other things. At that point the shipping speed dies too.
+
+With only the engineer voice, I would have a very clean codebase, thorough tests, a beautiful architecture, and no users. I have been there. Over-engineering a side project until I got bored before it ever launched.
+
+I think the two voices need a clear division of labour:
+
+| Question | Who answers |
+| --- | --- |
+| Should we build this feature? | Indie builder |
+| What is the minimum that is enough to ship? | Indie builder |
+| Is that minimum correct? | Engineer |
+| Does the change break anything? | Engineer |
+| Should we pay down tech debt this week? | Both, after an argument |
+
+The indie builder decides **what** and **how much**. The engineer keeps **that thing** from being wrong. When they swap roles, things drift: the builder starts optimising architecture, and the engineer starts guessing the market.
+
+## Agents change the equation
+
+Two years ago this was mostly a question of time. One person cannot do product, write code, test and market all at once. You had to choose.
+
+With agents, the "writing code" part got much cheaper. An orchestrator splits tasks across a few workers, each in its own <TermNote id="worktree">worktree</TermNote>, and they report back when done. Promo films are built in code. App listings are drafted by an agent and wait for my approval.
+
+But one thing is very clear to me: **agents amplify both voices. They do not replace either one.**
+
+They amplify the indie builder because I can try more ideas, faster. One evening can produce a prototype instead of one week.
+
+They also force the engineer voice to get stronger. When code is produced ten times faster, bugs are produced ten times faster too. Without a clear <TermNote id="spec">spec</TermNote>, clear acceptance criteria, real tests and a person willing to read the diff, that speed is just speed toward a pile of code nobody understands.
+
+A few rules I keep when working with agents:
+
+<TodoList>
+  <Todo checked>The agent proposes, I decide. Merge, push and publish all wait for my "ok".</Todo>
+  <Todo checked>An agent's report is data to check, not a confirmation. Read the diff again, look at the screen again.</Todo>
+  <Todo checked>Whatever the agent cannot check, it says so. For example it cannot hear audio, so a person has to listen to the sound effects.</Todo>
+  <Todo checked>Anything that touches the real machine (mouse, keyboard, real accounts) asks first, and runs in a test environment with a stub server that calls nothing outside.</Todo>
+  <Todo checked>Heavy work goes to another machine. A 16 GB Mac cannot carry ten sessions plus headless browsers.</Todo>
+</TodoList>
+
+It sounds like a company process. That is exactly the point: working alone with agents, I am the founder, the tech lead and QA at the same time. Nobody else plays those roles for me.
+
+## The real skills are shifting
+
+I don't think an indie builder's skill today is "coding fast". Agents already code faster than I do.
+
+The skills sit somewhere else:
+
+1. **Picking the right problem.** This still belongs to people. The agent does not know there is an old phone in your drawer.
+2. **Writing clear tasks.** A vague task produces vague code, however good the model is.
+3. **Knowing when to say "enough".** 37 seconds or 30. Fix `UptimeBar` now or in a later task. There are dozens of small decisions like that every day.
+4. **Verifying.** Read the diff, try it on a real device, look at real numbers. This is the engineering part you cannot skip.
+5. **Remembering.** Failures you hit, decisions you made, conventions you agreed on. If you don't write them down, a fresh agent repeats the old mistake and you explain everything again from the start.
+
+Point five is why I build Knowns. But that is a story for another post.
+
+## Closing
+
+I don't think you have to choose between being an indie builder and being a software engineer. They are not opposites. They are two different questions about the same product.
+
+One asks: **should this exist?**
+
+The other asks: **if it exists, will it hold up?**
+
+A good product needs a "yes" to both. And when you work alone, the person asking both questions, day after day, is you.
+
+<Callout type="tip" title="If you are working on a side project">
+  Try writing two lists for next week: a "builder" list (what needs to ship, and
+  for whom) and an "engineer" list (what needs checking or hardening). If one of
+  the lists is empty, you are probably not listening to one of the voices.
+</Callout>
