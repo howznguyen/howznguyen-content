@@ -1,0 +1,60 @@
+---
+title: "Specly"
+description: "Native macOS API client that knows your spec — live OpenAPI 3.1 validation, GraphQL, SSE & WebSocket, sandboxed scripts, and local YAML collections in Git."
+date: 2026-12-13
+tags:
+  - macOS
+  - Swift
+  - SwiftUI
+  - OpenAPI
+  - GraphQL
+  - Developer Tools
+type: open-source
+status: active
+featured: false
+icon: "https://raw.githubusercontent.com/howznguyen/specly/main/docs/assets/icon.png"
+image: "https://raw.githubusercontent.com/howznguyen/specly/main/docs/assets/banner-hero.png"
+images:
+  - "https://raw.githubusercontent.com/howznguyen/specly/main/docs/assets/banner-hero.png"
+  - "https://raw.githubusercontent.com/howznguyen/specly/main/docs/screenshots/main-light.png"
+  - "https://raw.githubusercontent.com/howznguyen/specly/main/docs/screenshots/main-dark.png"
+  - "https://raw.githubusercontent.com/howznguyen/specly/main/docs/screenshots/onboarding-dark.png"
+  - "https://raw.githubusercontent.com/howznguyen/specly/main/docs/screenshots/onboarding-live-dark.png"
+github: "https://github.com/howznguyen/specly"
+author: howznguyen
+---
+
+**Specly is a native macOS API client that keeps your OpenAPI spec live next to every request.** Instead of importing a spec once and letting saved requests drift away from your backend, Specly validates responses against your schema on every send and stores collections as plain YAML files in Git.
+
+There is no cloud account, no login, and no telemetry. The core engine is built in Swift 6 over SwiftNIO (cross-platform on macOS and Linux), paired with a native AppKit + SwiftUI client for macOS 14+.
+
+## What it does
+
+- **Live OpenAPI 3.0 / 3.1 & Swagger 2.0 validation.** Every response is checked against your schema on send, highlighting type mismatches, missing required fields, and enum violations inline in the JSON viewer.
+- **Spec discovery & drift tracking.** Point Specly at `localhost:3000` or a local OpenAPI file, refetch with conditional GET (`ETag` / `Last-Modified` / SHA-256), inspect spec diffs, and three-way rebase saved requests onto updated operations.
+- **Plain YAML collections in Git.** Collections live as readable `format: 1` YAML files with live FSEvents reload and conflict resolution, keeping secrets in macOS Keychain instead of repository files.
+- **Copy for AI.** Export a redacted Markdown bug report (request, status, timings, exact schema mismatches, and response body) in one click to paste into a coding agent or issue tracker.
+- **SSE & WebSocket streaming.** Real-time Server-Sent Events viewer over SwiftNIO with an AI/LLM delta Combined Text view (OpenAI, Anthropic, Gemini, `[DONE]`), plus a bidirectional `ws://` / `wss://` workbench with custom headers, ping/pong, and JSON frame preview.
+- **First-class GraphQL.** Dedicated Query + Variables split editor (`type: graphql` in YAML), multi-operation selector, live `__schema` introspection with a searchable Schema Explorer, and native Postman GraphQL import.
+- **Sandboxed Pre/Post-request scripts.** Embedded QuickJS-NG + Chai runtime (`SpeclyScript`) with `pm.*` and `specly.*` APIs, hard CPU time and memory limits, live request mutation, and 1-click enablement for imported Postman scripts.
+- **Auth, uploads & imports.** Per-identity cookie jars, login flows, 401 refresh + retry, OAuth 2.0 Client Credentials and Authorization Code + PKCE (with OIDC discovery), streamed file/multipart and presigned S3/R2/GCS uploads, plus Postman, Paw / RapidAPI, and cURL import/export.
+
+## Built-in offline walkthrough
+
+On first launch, Specly spins up a local offline sample server (`127.0.0.1`) so you can try OpenAPI discovery, live mismatch detection, GraphQL introspection, SSE token streaming, and WebSocket echo with zero setup or internet connection.
+
+## Install
+
+Download the latest Apple Silicon `.dmg` from [GitHub Releases](https://github.com/howznguyen/specly/releases/latest) and drag **Specly** into **Applications**.
+
+Because early `v0.1` preview builds are ad-hoc signed (not yet notarized with an Apple Developer ID), clear the browser quarantine attribute once after copying to `/Applications`:
+
+```bash
+xattr -cr /Applications/Specly.app
+```
+
+You can also build from source with Xcode 16+ and XcodeGen — see the [README](https://github.com/howznguyen/specly#readme) for commands.
+
+## Open source
+
+Specly is dual-licensed under **AGPL-3.0** and a **Commercial License**. Using Specly as a developer tool places no license restrictions on your APIs, repositories, or applications. Read the code, report issues, or contribute on [GitHub](https://github.com/howznguyen/specly).
