@@ -14,6 +14,7 @@ howznguyen-content/
 ├── AGENTS.md              ← AI coding assistant instructions
 ├── llms.txt               ← AI agent reference
 ├── stack.mdx              ← the whole Stack page, one MDX file
+├── links.mdx              ← the /links page for social bios, frontmatter only
 ├── posts/                 ← blog posts
 │   ├── _template.mdx      ← copy this to start a new post
 │   ├── _demo.mdx          ← showcase of all components

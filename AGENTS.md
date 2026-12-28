@@ -15,6 +15,7 @@ If asked to write code (components, utilities, config), **stop and confirm** —
 - Editing frontmatter or body of existing `.mdx` files
 - Adding images to `assets/`
 - Adding or editing one shared term per `glossary/<term-id>.md`
+- Editing `links.mdx`, the apps shown on `/links` (frontmatter only, field notes are in the file)
 - Updating `README.md` / `AGENTS.md` / `llms.txt`
 
 Not acceptable here:
