@@ -1,0 +1,120 @@
+---
+title: "Why I built a native API client in 2026, when Postman exists"
+description: "Postman's free plan is one user now, Paw is gone, and most API clients still treat your OpenAPI spec as a one-time import. So I built Specly."
+date: 2026-12-29
+tags:
+  - Specly
+  - macOS
+  - OpenAPI
+  - Indie Hacking
+author: howznguyen
+featured: false
+image: "https://res.cloudinary.com/dkxhoyenc/image/upload/v1798541396/posts/why-i-built-specly/cover.webp"
+---
+
+Every backend developer I know keeps an API client open all day. For most of them it is Postman. It was for me too, for years.
+
+So when I tell people I spent December building another one, the first question is fair: why? Postman exists. Bruno exists. Insomnia, Yaak, Hoppscotch, HTTPie. There is no shortage of tools that send an HTTP request.
+
+This post is my answer. Part of it is about what changed in 2026. Most of it is about one problem none of those tools solved for me.
+
+## What changed this year
+
+Two things happened that pushed me to stop putting it off.
+
+On 1 March 2026, Postman's Free plan dropped to **one user**. Team collaboration now starts at $19 per user per month. A small team that shared a workspace for free yesterday gets an invoice today.
+
+In September 2026, Nokia stopped RapidAPI for Mac. That app started life in 2013 as **Paw**, and for a long time it was *the* native Mac API client. It was fast and it felt like a Mac app. Nokia says macOS 27 and later will not be supported.
+
+So if you are on a Mac and you want a native app, not a browser wrapped in a window, there is now basically nowhere to go. Bruno and Yaak are good tools, local-first and friendly to Git. But they are built on web technology, and they share the problem below.
+
+## The real problem is not the price
+
+Here is a bug I have shipped more times than I want to admit.
+
+The OpenAPI spec says `price` is a number. The backend returns `"18.50"`, a string. Every test passes, because the tests were written against the backend, not against the spec. Nobody notices until the mobile team's JSON decoder crashes in production.
+
+The spec was right there the whole time. It just was not *in* the tool I used to hit the endpoint.
+
+Most API clients treat OpenAPI as an **import**. You load the spec once, it turns into a collection, and from that moment the spec and your requests live separate lives. The spec changes, your collection doesn't. The backend drifts, nothing tells you.
+
+<Quote color="blue">
+  Your spec is a contract. An API client that forgets the contract after import
+  is just a fancy curl.
+</Quote>
+
+## What Specly does instead
+
+Specly keeps the spec live next to every request. You hit Send, it checks the response against the spec, and it tells you exactly where they disagree.
+
+The fastest way to show it is the actual flow. I paste `localhost:3000`, Specly finds the OpenAPI document on its own, builds the collection, and the first Send already flags three fields:
+
+<Video src="https://res.cloudinary.com/dkxhoyenc/video/upload/v1798541382/posts/why-i-built-specly/drift-demo.mp4" />
+
+`price` came back as a string when the spec says number. `roast` is not one of the allowed values. `currency` is required and missing. Each one is marked on the exact line of the response body.
+
+The same check runs in a few other places where drift likes to hide:
+
+- **Capture Proxy.** Point your app or simulator at Specly's local proxy (`⌥⌘P`) and every captured response is checked against the spec too. Not just "here is the traffic", but "this response breaks the contract".
+
+<Image src="https://res.cloudinary.com/dkxhoyenc/image/upload/v1798541398/posts/why-i-built-specly/03-capture-proxy.webp" alt="Specly Capture Proxy flagging a response with 3 OpenAPI drift findings" caption="Captured traffic, checked against the spec: /featured has 3 findings." />
+
+- **Spec refetch.** When the spec changes upstream, Specly fetches it again and rebases your saved requests onto the new version, instead of leaving them stale.
+- **Streaming.** SSE streams from OpenAI, Anthropic or Gemini style endpoints are merged back into readable text while they stream, so testing an LLM endpoint is not a wall of `data:` lines.
+
+## Local-first, for real
+
+A few decisions I made early and did not want to compromise on:
+
+- **Collections are plain YAML files in Git.** `format: 1`, one file per request, reviewable in a pull request like any other code.
+- **Secrets live in the macOS Keychain.** The YAML says `secret: true`. The value never touches the repo.
+- **No account, no telemetry.** Specly does not phone home. It also means I honestly do not know how many people open it, which is a strange feeling for someone who builds products.
+
+<Image src="https://res.cloudinary.com/dkxhoyenc/image/upload/v1798541400/posts/why-i-built-specly/05-yaml-keychain.webp" alt="A Specly collection as YAML in Git, with the API token stored in the macOS Keychain" caption="The collection is YAML in Git. The token is in Keychain." />
+
+## Built for working next to coding agents
+
+I spend most of my day next to coding agents now, so Specly ships with a built-in MCP server. An agent can list your endpoints, send requests and run collections.
+
+What it cannot do is see your secrets. Specly applies auth from the Keychain itself and scrubs `Authorization`, cookies and API keys from everything it returns to the model. And `POST`, `PUT`, `PATCH` and `DELETE` against a production environment are blocked by default. Only you can turn that on.
+
+The agent gets the response and the spec drift. It never gets the keys.
+
+## Why native
+
+Specly is written in Swift 6 with AppKit, SwiftUI and SwiftNIO. No Electron, no web view for the main UI.
+
+That is partly taste. I like apps that open instantly, respect the system's keyboard shortcuts and look at home on macOS. But it also kept me honest: no shortcut of bundling a browser and calling it a desktop app.
+
+The core engine and the `specly` CLI also build on Linux, so the same collections and the same spec checks can run in CI.
+
+## Where it is right now
+
+I want to be straight about this, because I have written before about building things [nobody ended up using](/blog/requested-built-never-used/vi).
+
+Specly is two weeks old. Nine releases since 13 December. Around 60 downloads, 20 stars on GitHub, zero issues filed. That is not traction yet. That is a handful of curious people.
+
+It is also a preview:
+
+- **Apple Silicon only, macOS 14 or later.**
+- **Not notarized yet.** macOS may say *"Specly is damaged and can't be opened"*. It isn't. The one-line installer below clears that flag for you.
+- **There are rough edges.** One you may hit: if an environment file defines `baseUrl`, the Variables panel will not save. Name it something else (for example `apiUrl`) until the next release fixes it. I already have a list, and I would rather hear about yours than guess.
+
+I built Specly for my own pain. I also wrote, a month ago, that [your pain point is not yet a product](/blog/pain-point-is-not-a-business/en). This post is me finding out whether this pain is yours too.
+
+## Try it
+
+```bash
+curl -fsSL https://specly.app/install.sh | bash
+```
+
+Or with Homebrew:
+
+```bash
+brew install --cask speclyapp/tap/specly
+```
+
+- Website and docs: [specly.app](https://specly.app/?utm_source=blog&utm_medium=post&utm_campaign=why-i-built-specly)
+- Source (AGPL-3.0): [github.com/speclyapp/specly](https://github.com/speclyapp/specly)
+
+If it breaks, or if it is missing the one thing that would make you switch, [open an issue](https://github.com/speclyapp/specly/issues). Right now every single one gets read, by me.
