@@ -59,7 +59,7 @@ Cùng kiểu kiểm tra này còn chạy ở vài chỗ khác mà lệch spec ha
 
 <Image src="https://res.cloudinary.com/dkxhoyenc/image/upload/v1798541398/posts/why-i-built-specly/03-capture-proxy.webp" alt="Capture Proxy của Specly đánh dấu một response có 3 chỗ lệch OpenAPI" caption="Traffic bắt được, kiểm tra với spec: /featured có 3 chỗ lệch." />
 
-- **Tự lấy lại spec.** Khi spec phía trên thay đổi, Specly tải lại và rebase các request đã lưu lên bản mới, thay vì để chúng cũ dần.
+- **Tự lấy lại spec.** Specly nhận ra khi spec phía trên thay đổi và tải lại. Với API mở thẳng từ dev server, nó còn rebase các request bạn đã sửa lên bản mới.
 - **Streaming.** Stream SSE kiểu OpenAI, Anthropic hay Gemini được gộp lại thành chữ đọc được ngay trong lúc stream, nên test endpoint LLM không còn là một bức tường dòng `data:`.
 
 ## Local-first thật sự

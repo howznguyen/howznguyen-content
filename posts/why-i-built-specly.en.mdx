@@ -59,7 +59,7 @@ The same check runs in a few other places where drift likes to hide:
 
 <Image src="https://res.cloudinary.com/dkxhoyenc/image/upload/v1798541398/posts/why-i-built-specly/03-capture-proxy.webp" alt="Specly Capture Proxy flagging a response with 3 OpenAPI drift findings" caption="Captured traffic, checked against the spec: /featured has 3 findings." />
 
-- **Spec refetch.** When the spec changes upstream, Specly fetches it again and rebases your saved requests onto the new version, instead of leaving them stale.
+- **Spec refetch.** Specly notices when the spec changes upstream and fetches it again. For APIs opened straight from a dev server, it also rebases the requests you edited onto the new version.
 - **Streaming.** SSE streams from OpenAI, Anthropic or Gemini style endpoints are merged back into readable text while they stream, so testing an LLM endpoint is not a wall of `data:` lines.
 
 ## Local-first, for real
