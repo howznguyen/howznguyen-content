@@ -26,6 +26,8 @@ On 1 March 2026, Postman's Free plan dropped to **one user**. Team collaboration
 
 In September 2026, Nokia stopped RapidAPI for Mac. That app started life in 2013 as **Paw**, and for a long time it was *the* native Mac API client. It was fast and it felt like a Mac app. Nokia says macOS 27 and later will not be supported.
 
+If you still have `.paw` files, Specly 0.6.2 opens them from the Import sheet. Tokens and passwords in them go into the Keychain, not into the files it writes.
+
 So if you are on a Mac and you want a native app, not a browser wrapped in a window, there is now basically nowhere to go. Bruno and Yaak are good tools, local-first and friendly to Git. But they are built on web technology, and they share the problem below.
 
 ## The real problem is not the price
@@ -92,13 +94,13 @@ The core engine and the `specly` CLI also build on Linux, so the same collection
 
 I want to be straight about this, because I have written before about building things [nobody ended up using](/blog/requested-built-never-used/vi).
 
-Specly is two weeks old. Nine releases since 13 December. Around 60 downloads, 20 stars on GitHub, zero issues filed. That is not traction yet. That is a handful of curious people.
+Specly is two weeks old. Ten releases since 13 December. Around 60 downloads, 20 stars on GitHub, zero issues filed. That is not traction yet. That is a handful of curious people.
 
 It is also a preview:
 
 - **Apple Silicon only, macOS 14 or later.**
 - **Not notarized yet.** macOS may say *"Specly is damaged and can't be opened"*. It isn't. The one-line installer below clears that flag for you.
-- **There are rough edges.** One you may hit: if an environment file defines `baseUrl`, the Variables panel will not save. Name it something else (for example `apiUrl`) until the next release fixes it. I already have a list, and I would rather hear about yours than guess.
+- **There are rough edges.** I already have a list, and I would rather hear about yours than guess.
 
 I built Specly for my own pain. I also wrote, a month ago, that [your pain point is not yet a product](/blog/pain-point-is-not-a-business/en). This post is me finding out whether this pain is yours too.
 

@@ -26,6 +26,8 @@ Từ 1/3/2026, gói Free của Postman chỉ còn **một người dùng**. Mu�
 
 Tháng 9/2026, Nokia dừng RapidAPI for Mac. App này ra đời năm 2013 với cái tên **Paw**, và suốt một thời gian dài nó là *cái* API client native trên Mac. Nhanh, và dùng đúng cảm giác của một app Mac. Nokia nói từ macOS 27 trở đi sẽ không hỗ trợ nữa.
 
+Nếu bạn còn giữ file `.paw`, Specly 0.6.2 mở được chúng từ màn Import. Token và mật khẩu trong đó được cất vào Keychain, không nằm trong file Specly ghi ra.
+
 Vậy nếu bạn dùng Mac và muốn một app native thật sự, chứ không phải một trình duyệt bọc trong cửa sổ, thì gần như không còn lựa chọn nào. Bruno và Yaak là tool tốt, local-first, thân thiện với Git. Nhưng chúng xây trên nền web, và cũng dính đúng cái vấn đề bên dưới.
 
 ## Vấn đề thật không nằm ở giá
@@ -92,13 +94,13 @@ Phần lõi và CLI `specly` cũng build được trên Linux, nên cùng collec
 
 Mình muốn nói thẳng chỗ này, vì mình từng viết về chuyện [build ra rồi không ai dùng](/blog/requested-built-never-used/vi).
 
-Specly mới hai tuần tuổi. Chín bản phát hành từ 13/12. Khoảng 60 lượt tải, 20 sao trên GitHub, chưa có issue nào. Đó chưa phải là có người dùng. Đó là một nhóm nhỏ người tò mò.
+Specly mới hai tuần tuổi. Mười bản phát hành từ 13/12. Khoảng 60 lượt tải, 20 sao trên GitHub, chưa có issue nào. Đó chưa phải là có người dùng. Đó là một nhóm nhỏ người tò mò.
 
 Nó cũng mới là bản preview:
 
 - **Chỉ chạy trên chip Apple Silicon, macOS 14 trở lên.**
 - **Chưa được Apple notarize.** macOS có thể báo *"Specly is damaged and can't be opened"*. App không hỏng. Lệnh cài một dòng bên dưới sẽ tự gỡ cảnh báo đó.
-- **Còn nhiều chỗ chưa mượt.** Một lỗi bạn có thể gặp: nếu file environment khai báo biến `baseUrl` thì bảng Variables sẽ không lưu được. Tạm đặt tên khác (ví dụ `apiUrl`) cho tới bản sau. Mình đã có sẵn một danh sách, và mình muốn nghe danh sách của bạn hơn là tự đoán.
+- **Còn nhiều chỗ chưa mượt.** Mình đã có sẵn một danh sách, và mình muốn nghe danh sách của bạn hơn là tự đoán.
 
 Mình làm Specly vì nỗi đau của chính mình. Mình cũng vừa viết cách đây một tháng rằng [pain point của mình chưa phải là sản phẩm](/blog/pain-point-is-not-a-business/vi). Bài này là cách mình đi tìm xem nỗi đau này có phải cũng là của bạn không.
 
