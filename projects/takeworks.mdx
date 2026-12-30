@@ -1,0 +1,50 @@
+---
+title: "TakeWorks"
+description: "A desktop app that turns an idea, a link or your own voice into a finished vertical video. It grew out of shorts-kit, which stays open source."
+date: 2026-12-28
+tags:
+  - AI Agents
+  - Video
+  - Desktop App
+  - Rust
+type: product
+status: wip
+featured: false
+icon: "https://takeworks.app/public/icon-sang.svg"
+image: "https://takeworks.app/public/og.jpg"
+images:
+  - "https://takeworks.app/public/og.jpg"
+demo: "https://takeworks.app"
+author: howznguyen
+---
+
+**TakeWorks turns one question into a finished Short.** Type an idea, paste a link or drop in a recording. An agent finds sources, writes the script, records the voice, builds every scene and exports an MP4 at 1080 × 1920.
+
+It is a desktop app, and it is not out yet. [Join the waitlist](https://takeworks.app) to hear when there is a build to try.
+
+## What it does
+
+- **Sources first.** The agent searches before it writes, and matches each line of the script with a source. If a factual line has none, the app tells you so you can check it.
+- **Change a few seconds, leave the rest alone.** Every scene sits on one ruler. Drag across a stretch, say what should change, and only that stretch is rebuilt. Scenes you lock stay as they are.
+- **Cut from a long video.** Give it a link to an interview. The agent finds the moment, drops the stumbles, keeps each face in frame and adds the captions.
+- **One cut, any look.** Put a `#` after your idea to pick a style. The titles, captions, picture and motion are redrawn, while the cut and the voice stay.
+- **Narrate it yourself.** Record the script in your own voice, and every scene is retimed to your pace.
+- **Your files.** Each video is a project folder on your computer, with the scenes, voice, music, subtitles and a timeline file.
+
+## Where it comes from
+
+I ran a Vietnamese knowledge channel on TikTok with an agent doing almost all of the production. In two months it went from zero to 1,170 followers, and seven videos reached 24K to 122K views. Others got a few hundred.
+
+The rules I learned there became **shorts-kit**, a toolkit I open-sourced in November 2026. It works well if you already live in a coding agent and a terminal. Most people who want to make videos do not, so TakeWorks is the same idea as an app.
+
+## shorts-kit is still here
+
+shorts-kit stays on GitHub under the MIT License: the agent skills, the storytelling flows, the fact ledger, and the Remotion library with captions, maps and a globe. You need [Bun](https://bun.sh), [ffmpeg](https://ffmpeg.org) and a coding agent.
+
+```bash
+git clone https://github.com/howznguyen/shorts-kit.git
+cd shorts-kit
+bun install
+```
+
+Then open your agent in the folder and say "make a video about why the sky is blue". The full guide is in the [README](https://github.com/howznguyen/shorts-kit#readme).
